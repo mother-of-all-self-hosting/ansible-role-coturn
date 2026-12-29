@@ -47,11 +47,11 @@ Currently these testing scenarios are available:
 
 ### `default`
 
-Tests a standard coturn installation. Beyond checking that the systemd service comes up, it talks to the running server the way a client would: a hand-built STUN Binding request over both UDP and TCP (expecting a success response carrying a `XOR-MAPPED-ADDRESS`), and a TURN `Allocate` request carrying no credentials (expecting the `401` challenge with the configured realm and a nonce). It also asserts that the running `turnserver` reports the version that the role installs. At the end, the role enables TLS, which adds the reload timer, and uninstalls coturn, which has to stop that timer too.
+Tests a standard coturn installation. Beyond checking that the systemd service comes up, it talks to the running server the way a client would: a hand-built STUN Binding request over both UDP and TCP (expecting a success response carrying a `XOR-MAPPED-ADDRESS`), and a TURN `Allocate` request carrying no credentials (expecting the `401` challenge with the configured realm and a nonce). It also asserts that the running `turnserver` reports the version that the role installs.
 
 ### `default-stale-container`
 
-Tests that coturn is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
+Tests that coturn is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway). At the end, the role enables TLS, which adds the reload timer, and uninstalls coturn, which has to stop that timer too.
 
 ## Running
 
