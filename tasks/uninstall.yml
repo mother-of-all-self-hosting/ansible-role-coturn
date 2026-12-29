@@ -33,12 +33,15 @@
     - name: Uninstall coturn reload systemd services and files
       when: coturn_reload_service_stat.stat.exists | bool
       block:
-        - name: Ensure coturn reload systemd service is stopped
+        - name: Ensure coturn reload systemd services are stopped
           ansible.builtin.service:
-            name: "{{ coturn_identifier }}-reload"
+            name: "{{ item }}"
             state: stopped
             enabled: false
             daemon_reload: true
+          with_items:
+            - "{{ coturn_identifier }}-reload.timer"
+            - "{{ coturn_identifier }}-reload.service"
 
         - name: Ensure coturn reload systemd service does not exist
           ansible.builtin.file:
